@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Coding Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🤖</span>
+                    <h1>AI Coding Assistant</h1>
+                </div>
+                <p class="subtitle">Your intelligent programming companion</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Task Selection -->
+            <div class="task-selector">
+                <h2>Select Task</h2>
+                <div class="task-grid">
+                    <button class="task-card active" data-task="generate">
+                        <span class="task-icon">⚡</span>
+                        <span class="task-name">Generate Code</span>
+                    </button>
+                    <button class="task-card" data-task="explain">
+                        <span class="task-icon">💡</span>
+                        <span class="task-name">Explain Code</span>
+                    </button>
+                    <button class="task-card" data-task="debug">
+                        <span class="task-icon">🐛</span>
+                        <span class="task-name">Detect Bugs</span>
+                    </button>
+                    <button class="task-card" data-task="convert">
+                        <span class="task-icon">🔄</span>
+                        <span class="task-name">Convert Code</span>
+                    </button>
+                    <button class="task-card" data-task="docs">
+                        <span class="task-icon">📝</span>
+                        <span class="task-name">Documentation</span>
+                    </button>
+                    <button class="task-card" data-task="tests">
+                        <span class="task-icon">✅</span>
+                        <span class="task-name">Unit Tests</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Language Selection (for code conversion) -->
+            <div class="language-selector" id="languageSelector" style="display: none;">
+                <div class="language-inputs">
+                    <div class="language-input">
+                        <label for="sourceLanguage">Source Language</label>
+                        <input type="text" id="sourceLanguage" placeholder="e.g., Python">
+                    </div>
+                    <div class="language-arrow">→</div>
+                    <div class="language-input">
+                        <label for="targetLanguage">Target Language</label>
+                        <input type="text" id="targetLanguage" placeholder="e.g., JavaScript">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-section">
+                <h2>Enter Your Code or Prompt</h2>
+                <textarea 
+                    id="userInput" 
+                    class="code-input" 
+                    placeholder="Type your request or paste your code here..."
+                    spellcheck="false"
+                ></textarea>
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">Generate</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </div>
+
+            <!-- Output Area -->
+            <div class="output-section" id="outputSection" style="display: none;">
+                <div class="output-header">
+                    <h2>Response</h2>
+                    <button id="copyBtn" class="copy-btn">
+                        <span class="copy-icon">📋</span>
+                        Copy
+                    </button>
+                </div>
+                <pre id="output" class="code-output"></pre>
+            </div>
+
+            <!-- Examples Section -->
+            <div class="examples-section">
+                <details class="examples-details">
+                    <summary>View Example Prompts</summary>
+                    <div class="examples-grid">
+                        <div class="example-card">
+                            <h4>Generate Code</h4>
+                            <code>Write a Python function to check if a number is prime.</code>
+                        </div>
+                        <div class="example-card">
+                            <h4>Explain Code</h4>
+                            <code>for i in range(5): print(i)</code>
+                        </div>
+                        <div class="example-card">
+                            <h4>Detect Bugs</h4>
+                            <code>numbers = [1,2,3]; print(numbers[5])</code>
+                        </div>
+                        <div class="example-card">
+                            <h4>Convert Code</h4>
+                            <code>Convert Python to JavaScript: [x**2 for x in range(10)]</code>
+                        </div>
+                        <div class="example-card">
+                            <h4>Documentation</h4>
+                            <code>def calculate_area(length, width): return length * width</code>
+                        </div>
+                        <div class="example-card">
+                            <h4>Unit Tests</h4>
+                            <code>def is_even(num): return num % 2 == 0</code>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by OpenAI GPT • Built with Flask</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

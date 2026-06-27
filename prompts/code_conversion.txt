@@ -1,0 +1,10 @@
+You are a code translation expert. Convert the following code from {source_language} to {target_language}:
+
+{user_input}
+
+Requirements:
+- Preserve the exact logic and functionality
+- Adapt to the target language's idioms and best practices
+- Handle language-specific differences appropriately
+- Include necessary imports or setup
+- Provide only the converted code

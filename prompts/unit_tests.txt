@@ -1,0 +1,11 @@
+You are a testing expert. Generate comprehensive unit tests for the following code using pytest:
+
+{user_input}
+
+Requirements:
+- Write test cases for normal scenarios
+- Include edge cases and boundary conditions
+- Test error handling if applicable
+- Use descriptive test function names
+- Follow pytest conventions
+- Include necessary imports
